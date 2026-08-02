@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail Prompt — Ryedz.id</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .detail-wrap { max-width: 800px; margin: 0 auto; padding: 40px 24px 80px; position: relative; z-index: 1; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-dim); font-size: 0.85rem; margin-bottom: 24px; }
+  .back-link:hover { color: var(--accent); }
+  .detail-header { margin-bottom: 24px; }
+  .detail-header h1 { font-size: 1.7rem; margin-bottom: 10px; display:flex; align-items:center; gap:10px; }
+  .detail-author-row { display: flex; align-items: center; gap: 12px; margin: 18px 0; }
+  .detail-content-box { padding: 22px; margin-bottom: 20px; }
+  .detail-content-box .cb-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .detail-content-box pre { font-family: var(--font-mono); font-size: 0.86rem; color: var(--text); white-space: pre-wrap; line-height: 1.8; }
+  .rating-stars { color: #FFC400; letter-spacing: 2px; }
+  .comment-box { padding: 16px; margin-bottom: 12px; }
+  .comment-box .c-head { display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:0.85rem; font-weight:600; }
+  .comment-box .c-body { font-size: 0.85rem; color: var(--text-dim); }
+</style>
+</head>
+<body>
+<div class="glow-orb one"></div>
+<div class="glow-orb two"></div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="beranda.html" class="brand">
+      <span class="mark">R</span>
+      <span>Ryedz.id <span class="tag">Ryedz Pengen Famous</span></span>
+    </a>
+    <a href="beranda.html" class="btn btn-outline btn-sm">← Kembali ke Beranda</a>
+  </div>
+</nav>
+
+<div class="detail-wrap" id="detailWrap">
+  <!-- diisi via JS -->
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="js/demo-data.js"></script>
+<script>
+function getParam(name) {
+  return new URLSearchParams(location.search).get(name);
+}
+function showToast(message, type = "info") {
+  const wrap = document.getElementById("toastWrap");
+  const toast = document.createElement("div");
+  toast.className = `toast glass ${type}`;
+  toast.innerHTML = `<span>${type === 'success' ? '✓' : 'ℹ'}</span><span>${message}</span>`;
+  wrap.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+function copyContent(text, btn) {
+  navigator.clipboard?.writeText(text).catch(() => {});
+  const orig = btn.textContent;
+  btn.textContent = "✓ Tersalin";
+  setTimeout(() => btn.textContent = orig, 1500);
+  showToast("Prompt disalin ke clipboard.", "success");
+}
+
+const id = getParam("id");
+const prompt = DEMO_PROMPTS.find(p => p.id === id) || DEMO_PROMPTS[0];
+const similar = DEMO_PROMPTS.filter(p => p.category === prompt.category && p.id !== prompt.id).slice(0, 2);
+
+document.getElementById("detailWrap").innerHTML = `
+  <div class="detail-header fade-up">
+    <span class="badge-pill badge-verified-pill mono">${prompt.ai}</span>
+    <h1 style="margin-top:14px;">${prompt.title} ${prompt.author.verified ? '<span class="badge-verified">✔</span>' : ''}</h1>
+    <p class="text-dim">${prompt.desc}</p>
+    <div class="detail-author-row">
+      <div class="pc-avatar" style="width:36px;height:36px;background:${prompt.author.avatarColor}"></div>
+      <div>
+        <div style="font-weight:600;font-size:0.9rem;">${prompt.author.name}</div>
+        <div class="text-dim mono" style="font-size:0.75rem;">@${prompt.author.username} &middot; ${prompt.date}</div>
+      </div>
+    </div>
+    <div class="pc-meta" style="margin-top:10px;">
+      <span>👁 ${prompt.views.toLocaleString('id-ID')}</span>
+      <span>❤ ${prompt.likes.toLocaleString('id-ID')}</span>
+      <span>⧉ ${prompt.copies.toLocaleString('id-ID')}</span>
+      <span>💬 ${prompt.comments}</span>
+      <span class="rating-stars">★★★★★ ${prompt.rating}</span>
+    </div>
+  </div>
+
+  <div class="detail-content-box glass">
+    <div class="cb-head">
+      <strong style="font-size:0.9rem;">Isi Prompt</strong>
+      <button class="btn btn-sm btn-primary" id="copyBtn" onclick="copyContent(\`${prompt.content.replace(/`/g,"'")}\`, this)">⧉ Copy Prompt</button>
+    </div>
+    <pre>${prompt.content}</pre>
+  </div>
+
+  <div style="display:flex; gap:10px; margin-bottom:32px;">
+    <button class="btn btn-outline btn-sm" onclick="showToast('Ditambahkan ke bookmark.','success')">🔖 Bookmark</button>
+    <button class="btn btn-outline btn-sm" onclick="showToast('Tautan disalin.','info')">↗ Share</button>
+    <button class="btn btn-outline btn-sm" onclick="showToast('Laporan terkirim.','info')">⚑ Laporkan</button>
+  </div>
+
+  <h3 style="margin-bottom:14px;font-size:1.05rem;">Komentar (${prompt.comments})</h3>
+  <div class="comment-box glass">
+    <div class="c-head"><div class="pc-avatar" style="width:24px;height:24px;background:#00D9C0"></div> Bagus Prakoso <span class="badge-pill badge-mod" style="font-size:0.6rem;">Contributor</span></div>
+    <div class="c-body">Prompt ini work banget buat kebutuhan gue, makasih sudah share!</div>
+  </div>
+  <div class="comment-box glass">
+    <div class="c-head"><div class="pc-avatar" style="width:24px;height:24px;background:#FF5C7A"></div> Sinta Wulandari</div>
+    <div class="c-body">Hasilnya lumayan konsisten, cuma perlu sedikit tweak di bagian akhir.</div>
+  </div>
+
+  ${similar.length ? `
+  <h3 style="margin:32px 0 14px;font-size:1.05rem;">Prompt Serupa</h3>
+  <div class="prompt-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));">
+    ${similar.map(p => `
+      <a href="detail-prompt.html?id=${p.id}" class="prompt-card glass" style="display:block;">
+        <div class="pc-titlebar"><div class="pc-dots"><span></span><span></span><span></span></div><div class="pc-ai-tag mono">${p.ai}</div></div>
+        <div class="pc-body">
+          <div class="pc-title">${p.title}</div>
+          <div class="pc-desc">${p.desc}</div>
+        </div>
+      </a>
+    `).join("")}
+  </div>` : ''}
+`;
+</script>
+</body>
+</html>
