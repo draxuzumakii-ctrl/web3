@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryedz.id — Ryedz Pengen Famous</title>
+<meta name="description" content="Ryedz.id membantu semua orang menemukan prompt AI terbaik untuk ChatGPT, DeepSeek, Gemini, Claude, Grok, dan AI lainnya.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="glow-orb one"></div>
+<div class="glow-orb two"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar">
+  <div class="container">
+    <a href="beranda.html" class="brand">
+      <span class="mark">R</span>
+      <span>
+        Ryedz.id
+        <span class="tag">Ryedz Pengen Famous</span>
+      </span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="beranda.html" class="active">Beranda</a></li>
+      <li><a href="#kategori">Kategori</a></li>
+      <li><a href="#trending">Trending</a></li>
+      <li><a href="#terbaru">Prompt Terbaru</a></li>
+      <li><a href="#" onclick="handleUploadClick(); return false;">Upload Prompt</a></li>
+      <li><a href="#leaderboard">Leaderboard</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div id="guestActions" style="display:flex; gap:10px;">
+        <button class="btn btn-ghost btn-sm" onclick="openModal('loginModal')">Login</button>
+        <button class="btn btn-primary btn-sm" onclick="openModal('registerModal')">Register</button>
+      </div>
+      <div id="userActions" style="display:none; align-items:center; gap:12px;">
+        <span class="text-dim mono" style="font-size:0.82rem;" id="userNameDisplay"></span>
+        <button class="btn btn-outline btn-sm" onclick="mockLogout()">Logout</button>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="container">
+    <span class="hero-badge"><span class="dot"></span> Live &middot; 2.847 kontributor aktif</span>
+    <h1 class="fade-up">Tempat Berbagi <span class="accent-text">Prompt AI</span> Terbaik</h1>
+    <p class="fade-up">Ryedz.id membantu semua orang menemukan prompt terbaik untuk ChatGPT, DeepSeek, Gemini, Claude, Grok, Perplexity, Midjourney, dan AI lainnya.</p>
+    <div class="hero-actions fade-up">
+      <a href="#terbaru" class="btn btn-primary">Jelajahi Prompt</a>
+      <button class="btn btn-outline" onclick="handleUploadClick()">Upload Prompt</button>
+    </div>
+    <div class="hero-stats fade-up">
+      <div><div class="stat-num mono">18.4K</div><div class="stat-label">Total Prompt</div></div>
+      <div><div class="stat-num mono">6.2K</div><div class="stat-label">Kontributor</div></div>
+      <div><div class="stat-num mono">2.1M</div><div class="stat-label">Total Copy</div></div>
+    </div>
+  </div>
+
+  <div class="hero-terminal">
+    <div class="term-window glass">
+      <div class="term-titlebar"><span></span><span></span><span></span></div>
+      <div class="term-body">
+        <div class="prompt-line typed">ryedz --live-feed</div>
+        <div class="out" id="tickerText"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KATEGORI ===================== -->
+<section class="section" id="kategori">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">// Jelajahi</span>
+        <h2>Kategori Prompt</h2>
+        <p>Temukan prompt berdasarkan model AI atau kebutuhanmu.</p>
+      </div>
+    </div>
+    <div class="cat-grid" id="categoryGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== PROMPT LIST ===================== -->
+<section class="section" id="terbaru">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">// Koleksi</span>
+        <h2 id="trending">Prompt Terbaru</h2>
+        <p>Prompt pilihan dari komunitas Ryedz.id.</p>
+      </div>
+    </div>
+
+    <div class="search-bar glass">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Cari prompt, AI model, atau kata kunci..." oninput="handleSearch(this.value)">
+    </div>
+
+    <div class="filter-row">
+      <button class="filter-chip active" onclick="setFilter('terbaru', this)">Terbaru</button>
+      <button class="filter-chip" onclick="setFilter('populer', this)">Populer</button>
+      <button class="filter-chip" onclick="setFilter('trending', this)">Trending</button>
+      <button class="filter-chip" onclick="setFilter('disalin', this)">Banyak Disalin</button>
+      <button class="filter-chip" onclick="setFilter('like', this)">Banyak Like</button>
+    </div>
+
+    <div class="prompt-grid" id="promptGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== LEADERBOARD ===================== -->
+<section class="section" id="leaderboard">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">// Peringkat</span>
+        <h2>Leaderboard Kontributor</h2>
+        <p>Kreator dengan performa terbaik bulan ini.</p>
+      </div>
+    </div>
+    <div class="lb-list">
+      <div class="lb-row glass">
+        <div class="lb-rank mono">1</div>
+        <div class="lb-avatar" style="background:#6D5EF5"></div>
+        <div class="lb-info">
+          <div class="lb-name">Rey Aditya <span class="badge-pill badge-founder">💎 Founder</span></div>
+          <div class="lb-sub">@reyadit &middot; Level 8 · AI Legend</div>
+        </div>
+        <div class="lb-stats"><span>👁 142K</span><span>❤ 9.8K</span><span>⧉ 24K</span></div>
+      </div>
+      <div class="lb-row glass">
+        <div class="lb-rank mono">2</div>
+        <div class="lb-avatar" style="background:#00D9C0"></div>
+        <div class="lb-info">
+          <div class="lb-name">Nadia Putri <span class="badge-pill badge-mod">🛡️ Moderator</span></div>
+          <div class="lb-sub">@nadiaputri &middot; Level 6 · Master Prompt Engineer</div>
+        </div>
+        <div class="lb-stats"><span>👁 98K</span><span>❤ 7.1K</span><span>⧉ 18K</span></div>
+      </div>
+      <div class="lb-row glass">
+        <div class="lb-rank mono">3</div>
+        <div class="lb-avatar" style="background:#FF5C7A"></div>
+        <div class="lb-info">
+          <div class="lb-name">Sinta Wulandari <span class="badge-pill badge-premium">👑 Premium</span></div>
+          <div class="lb-sub">@sintaw &middot; Level 5 · Prompt Engineer</div>
+        </div>
+        <div class="lb-stats"><span>👁 64K</span><span>❤ 4.3K</span><span>⧉ 11K</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TENTANG ===================== -->
+<section class="section" id="tentang">
+  <div class="container">
+    <div class="glass" style="padding:40px;">
+      <span class="section-eyebrow">// Tentang Kami</span>
+      <h2 style="margin-bottom:14px;">Ryedz.id — Ryedz Pengen Famous</h2>
+      <p class="text-dim" style="max-width:680px;">Ryedz.id adalah komunitas berbagi prompt AI terbesar di Indonesia. Kami percaya prompt yang baik adalah kunci untuk memaksimalkan potensi AI. Bergabunglah dengan ribuan kreator dan temukan, bagikan, serta kembangkan prompt terbaikmu bersama kami.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:12px;">
+          <span class="mark">R</span>
+          <span>Ryedz.id</span>
+        </div>
+        <p class="text-dim" style="font-size:0.85rem;">Tempat berbagi prompt AI terbaik untuk semua orang.</p>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="#kategori">Kategori</a></li>
+          <li><a href="#trending">Trending</a></li>
+          <li><a href="#leaderboard">Leaderboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Akun</h4>
+        <ul>
+          <li><a href="#" onclick="openModal('loginModal'); return false;">Login</a></li>
+          <li><a href="#" onclick="openModal('registerModal'); return false;">Register</a></li>
+          <li><a href="#" onclick="handleUploadClick(); return false;">Upload Prompt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Perusahaan</h4>
+        <ul>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="admin.html">Admin Panel</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ryedz.id — All rights reserved</span>
+      <span>Built with 💜 in Indonesia</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== MODAL: LOGIN ===================== -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-box glass">
+    <span class="modal-close" onclick="closeModal('loginModal')">✕</span>
+    <h3>Masuk ke Ryedz.id</h3>
+    <p class="sub">Login untuk upload, like, dan simpan prompt favoritmu.</p>
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="kamu@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+    </form>
+    <div class="divider-text">atau lanjutkan dengan</div>
+    <div class="oauth-row">
+      <div class="oauth-btn">Google</div>
+      <div class="oauth-btn">GitHub</div>
+      <div class="oauth-btn">Discord</div>
+    </div>
+    <div class="modal-switch">Belum punya akun? <a href="#" onclick="closeModal('loginModal'); openModal('registerModal'); return false;">Daftar</a></div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: REGISTER ===================== -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal-box glass">
+    <span class="modal-close" onclick="closeModal('registerModal')">✕</span>
+    <h3>Buat Akun Baru</h3>
+    <p class="sub">Gabung dengan komunitas Ryedz.id sekarang.</p>
+    <form id="registerForm">
+      <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" placeholder="Nama kamu" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="registerEmail" placeholder="kamu@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Daftar</button>
+    </form>
+    <div class="modal-switch">Sudah punya akun? <a href="#" onclick="closeModal('registerModal'); openModal('loginModal'); return false;">Login</a></div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: UPLOAD ===================== -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal-box glass" style="max-width:520px;">
+    <span class="modal-close" onclick="closeModal('uploadModal')">✕</span>
+    <h3>Upload Prompt</h3>
+    <p class="sub">Prompt akan direview admin sebelum tayang.</p>
+    <form id="uploadForm">
+      <div class="form-group">
+        <label>Judul Prompt</label>
+        <input type="text" placeholder="Contoh: Generator Copywriting Iklan" required>
+      </div>
+      <div class="form-group">
+        <label>Deskripsi</label>
+        <input type="text" placeholder="Deskripsi singkat prompt ini" required>
+      </div>
+      <div class="form-group">
+        <label>Isi Prompt</label>
+        <textarea placeholder="Tulis isi prompt lengkap di sini..." required></textarea>
+      </div>
+      <div class="form-group">
+        <label>Kategori</label>
+        <select required>
+          <option value="">Pilih kategori</option>
+          <option>ChatGPT</option><option>DeepSeek</option><option>Gemini</option>
+          <option>Claude</option><option>Coding</option><option>Design</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>AI Model</label>
+        <input type="text" placeholder="Contoh: GPT-4, Claude Opus, Midjourney v6">
+      </div>
+      <div class="form-group">
+        <label>Tag (pisahkan dengan koma)</label>
+        <input type="text" placeholder="marketing, iklan, copywriting">
+      </div>
+      <div class="form-group">
+        <label>Screenshot (opsional)</label>
+        <input type="file" accept="image/*">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Prompt</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="js/demo-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
