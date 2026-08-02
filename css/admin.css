@@ -1,0 +1,271 @@
+/* =====================================================
+   ADMIN PANEL — RYEDZ.ID
+===================================================== */
+
+.admin-body {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- SIDEBAR ---------- */
+.admin-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--bg-alt);
+  border-right: 1px solid var(--border);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  z-index: 50;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 20px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.sidebar-brand .mark {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--danger), #FF8A9F);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  color: #0A0E17;
+  font-size: 0.9rem;
+}
+.sidebar-brand small {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.62rem;
+  color: var(--text-faint);
+}
+
+.sidebar-nav { padding: 14px 12px; }
+.sidebar-group-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  padding: 16px 10px 6px;
+}
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 2px;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.side-link:hover { background: rgba(255,255,255,0.03); color: var(--text); }
+.side-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.side-link .icon { width: 18px; text-align: center; }
+.side-link .count-badge {
+  margin-left: auto;
+  background: var(--danger);
+  color: white;
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+}
+
+/* ---------- MAIN AREA ---------- */
+.admin-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  background: rgba(10,14,23,0.75);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.admin-topbar h1 { font-size: 1.15rem; }
+.admin-topbar-right { display: flex; align-items: center; gap: 14px; }
+
+.mobile-menu-btn {
+  display: none;
+  color: var(--text);
+  font-size: 1.2rem;
+  padding: 4px;
+}
+
+.admin-content { padding: 28px; }
+
+.admin-section { display: none; }
+.admin-section.active { display: block; animation: fadeUp 0.4s ease; }
+
+/* ---------- STAT CARDS ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.stat-card { padding: 20px; }
+.stat-icon { font-size: 1.3rem; margin-bottom: 10px; opacity: 0.8; }
+.stat-value { font-size: 1.5rem; font-weight: 700; margin-bottom: 2px; }
+.stat-label { font-size: 0.76rem; color: var(--text-faint); }
+
+/* ---------- CHART CARDS ---------- */
+.chart-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.chart-card { padding: 22px; }
+.chart-card h3 { font-size: 0.92rem; margin-bottom: 4px; }
+.chart-card .chart-sub { font-size: 0.75rem; color: var(--text-faint); margin-bottom: 14px; }
+.chart-card canvas { width: 100%; height: 140px; display: block; }
+
+/* ---------- CARD ---------- */
+.admin-card { padding: 22px; margin-bottom: 20px; }
+.admin-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.admin-card-head h3 { font-size: 1rem; }
+
+/* ---------- REVIEW ROWS ---------- */
+.review-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.review-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 4px; }
+.review-meta { font-size: 0.72rem; color: var(--text-faint); }
+.review-actions { display: flex; gap: 8px; }
+.empty-state { text-align: center; padding: 40px 0; color: var(--text-faint); font-size: 0.88rem; }
+
+/* ---------- TABLE ---------- */
+.admin-table-wrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-faint);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.admin-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+.admin-table tr:last-child td { border-bottom: none; }
+
+.role-pill, .status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 3px 9px;
+  border-radius: 100px;
+  font-weight: 600;
+}
+.role-owner { background: rgba(0,217,192,0.15); color: var(--teal); }
+.role-moderator { background: rgba(74,222,128,0.15); color: var(--success); }
+.role-premium { background: rgba(255,196,0,0.15); color: #FFC400; }
+.role-member { background: rgba(139,147,167,0.15); color: var(--text-dim); }
+.status-active { background: rgba(74,222,128,0.15); color: var(--success); }
+.status-suspended { background: rgba(255,92,122,0.15); color: var(--danger); }
+
+/* ---------- SEARCH INPUT SMALL ---------- */
+.admin-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  min-width: 220px;
+}
+.admin-search input {
+  background: transparent; border: none; outline: none;
+  color: var(--text); font-size: 0.82rem; width: 100%;
+  font-family: var(--font-body);
+}
+
+/* ---------- MODERATION GRID ---------- */
+.mod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.mod-toggle-card {
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mod-toggle-card .mod-label { font-size: 0.88rem; font-weight: 600; }
+.mod-toggle-card .mod-sub { font-size: 0.74rem; color: var(--text-faint); margin-top: 2px; }
+
+.switch {
+  position: relative;
+  width: 42px; height: 24px;
+  flex-shrink: 0;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch-track {
+  position: absolute; inset: 0;
+  background: rgba(139,147,167,0.25);
+  border-radius: 100px;
+  transition: 0.2s;
+  cursor: pointer;
+}
+.switch-track::before {
+  content: '';
+  position: absolute;
+  width: 18px; height: 18px;
+  left: 3px; top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+.switch input:checked + .switch-track { background: var(--accent); }
+.switch input:checked + .switch-track::before { transform: translateX(18px); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1000px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .chart-row { grid-template-columns: 1fr; }
+  .mod-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 860px) {
+  .admin-sidebar {
+    position: fixed;
+    left: -280px;
+    transition: left 0.25s ease;
+    box-shadow: 20px 0 60px rgba(0,0,0,0.4);
+  }
+  .admin-sidebar.mobile-open { left: 0; }
+  .mobile-menu-btn { display: block; }
+  .admin-content { padding: 18px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+}
