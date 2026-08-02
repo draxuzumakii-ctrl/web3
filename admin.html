@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Ryedz.id</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="admin-body">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-brand">
+      <span class="mark">R</span>
+      <span>Ryedz.id <small>Admin Panel</small></span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-group-label">Utama</div>
+      <div class="side-link active" data-label="Dashboard" onclick="showSection('dashboard', this)"><span class="icon">📊</span> Dashboard</div>
+      <div class="side-link" data-label="Analytics" onclick="showSection('analytics', this)"><span class="icon">📈</span> Analytics</div>
+
+      <div class="sidebar-group-label">Konten</div>
+      <div class="side-link" data-label="Manajemen Prompt" onclick="showSection('prompts', this)"><span class="icon">📄</span> Prompt</div>
+      <div class="side-link" data-label="Review Prompt" onclick="showSection('review', this)"><span class="icon">⏳</span> Review Prompt <span class="count-badge" id="pendingBadge">3</span></div>
+      <div class="side-link" data-label="Kategori & AI Model" onclick="showSection('prompts', this)"><span class="icon">🗂️</span> Kategori</div>
+
+      <div class="sidebar-group-label">Komunitas</div>
+      <div class="side-link" data-label="Manajemen User" onclick="showSection('users', this)"><span class="icon">👥</span> Users</div>
+      <div class="side-link" data-label="Moderasi" onclick="showSection('moderation', this)"><span class="icon">🛡️</span> Moderator</div>
+      <div class="side-link" data-label="Laporan" onclick="showSection('moderation', this)"><span class="icon">⚑</span> Laporan</div>
+      <div class="side-link" data-label="Leaderboard & Badge" onclick="showSection('users', this)"><span class="icon">🏆</span> Leaderboard</div>
+
+      <div class="sidebar-group-label">Sistem</div>
+      <div class="side-link" data-label="Pengaturan Website" onclick="showSection('settings', this)"><span class="icon">⚙️</span> Pengaturan</div>
+      <div class="side-link" data-label="Keamanan" onclick="showSection('settings', this)"><span class="icon">🔒</span> Keamanan</div>
+      <div class="side-link" data-label="Logs & Audit" onclick="showSection('settings', this)"><span class="icon">🧾</span> Logs</div>
+    </nav>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="admin-topbar-right">
+        <span class="badge-pill badge-admin">⚙️ Admin</span>
+        <div class="pc-avatar" style="background:linear-gradient(135deg,#6D5EF5,#00D9C0)"></div>
+      </div>
+    </div>
+
+    <div class="admin-content">
+
+      <!-- ============ DASHBOARD ============ -->
+      <section class="admin-section active" id="dashboard">
+        <div class="stat-grid" id="statGrid"></div>
+
+        <div class="chart-row">
+          <div class="chart-card glass">
+            <h3>Grafik Pengunjung</h3>
+            <div class="chart-sub mono">7 hari terakhir</div>
+            <canvas id="chartVisitors"></canvas>
+          </div>
+          <div class="chart-card glass">
+            <h3>Grafik Upload Prompt</h3>
+            <div class="chart-sub mono">7 hari terakhir</div>
+            <canvas id="chartUploads"></canvas>
+          </div>
+        </div>
+
+        <div class="admin-card glass">
+          <div class="admin-card-head">
+            <h3>Antrian Review Terbaru</h3>
+            <button class="btn btn-sm btn-outline" onclick="showSection('review', document.querySelector('[data-label=\'Review Prompt\']'))">Lihat Semua</button>
+          </div>
+          <div id="reviewQueuePreview" class="text-dim" style="font-size:0.85rem;">3 prompt menunggu review admin. Buka tab <strong>Review Prompt</strong> untuk menindaklanjuti.</div>
+        </div>
+      </section>
+
+      <!-- ============ ANALYTICS ============ -->
+      <section class="admin-section" id="analytics">
+        <div class="chart-row">
+          <div class="chart-card glass">
+            <h3>Grafik Pengunjung</h3>
+            <div class="chart-sub mono">Trend mingguan</div>
+            <canvas id="chartVisitors2"></canvas>
+          </div>
+          <div class="chart-card glass">
+            <h3>Grafik Upload Prompt</h3>
+            <div class="chart-sub mono">Trend mingguan</div>
+            <canvas id="chartUploads2"></canvas>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card glass"><div class="stat-icon">🌏</div><div class="stat-value mono">62%</div><div class="stat-label">Indonesia</div></div>
+          <div class="stat-card glass"><div class="stat-icon">📱</div><div class="stat-value mono">71%</div><div class="stat-label">Mobile</div></div>
+          <div class="stat-card glass"><div class="stat-icon">🌐</div><div class="stat-value mono">54%</div><div class="stat-label">Chrome</div></div>
+          <div class="stat-card glass"><div class="stat-icon">⏱️</div><div class="stat-value mono">4m 12s</div><div class="stat-label">Rata-rata Sesi</div></div>
+        </div>
+      </section>
+
+      <!-- ============ MANAJEMEN PROMPT ============ -->
+      <section class="admin-section" id="prompts">
+        <div class="admin-card glass">
+          <div class="admin-card-head">
+            <h3>Manajemen Prompt</h3>
+            <div style="display:flex;gap:10px;">
+              <div class="admin-search"><span>🔍</span><input placeholder="Cari prompt..."></div>
+              <button class="btn btn-sm btn-primary">+ Tambah Prompt</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Judul</th><th>AI Model</th><th>Status</th><th>View</th><th>Aksi</th></tr></thead>
+              <tbody>
+                <tr><td>Generator Copywriting Iklan</td><td class="mono">ChatGPT</td><td><span class="status-pill status-active">Published</span></td><td class="mono">12.4K</td>
+                  <td><div style="display:flex;gap:6px;"><button class="btn btn-sm btn-outline">Edit</button><button class="btn btn-sm btn-danger">Hapus</button></div></td></tr>
+                <tr><td>Poster Cyberpunk Neon Style</td><td class="mono">Midjourney</td><td><span class="status-pill status-active">Featured</span></td><td class="mono">21.3K</td>
+                  <td><div style="display:flex;gap:6px;"><button class="btn btn-sm btn-outline">Edit</button><button class="btn btn-sm btn-danger">Hapus</button></div></td></tr>
+                <tr><td>Landing Page SaaS Modern</td><td class="mono">Gemini</td><td><span class="status-pill status-active">Published</span></td><td class="mono">6.7K</td>
+                  <td><div style="display:flex;gap:6px;"><button class="btn btn-sm btn-outline">Edit</button><button class="btn btn-sm btn-danger">Hapus</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ REVIEW PROMPT ============ -->
+      <section class="admin-section" id="review">
+        <div class="admin-card glass">
+          <div class="admin-card-head">
+            <h3>Prompt Menunggu Review</h3>
+          </div>
+          <div id="reviewQueue"></div>
+        </div>
+      </section>
+
+      <!-- ============ MANAJEMEN USER ============ -->
+      <section class="admin-section" id="users">
+        <div class="admin-card glass">
+          <div class="admin-card-head">
+            <h3>Manajemen User</h3>
+            <div class="admin-search"><span>🔍</span><input placeholder="Cari user..."></div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Prompt</th><th>Bergabung</th><th>Aksi</th></tr></thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MODERASI ============ -->
+      <section class="admin-section" id="moderation">
+        <div class="admin-card glass">
+          <div class="admin-card-head"><h3>Laporan Masuk</h3></div>
+          <div id="reportsList"></div>
+        </div>
+
+        <div class="admin-card glass">
+          <div class="admin-card-head"><h3>Auto Moderation</h3></div>
+          <div class="mod-grid">
+            <div class="mod-toggle-card glass">
+              <div><div class="mod-label">Filter Kata Kasar</div><div class="mod-sub">Blokir otomatis konten dengan kata kasar</div></div>
+              <label class="switch"><input type="checkbox" checked><span class="switch-track"></span></label>
+            </div>
+            <div class="mod-toggle-card glass">
+              <div><div class="mod-label">Filter Spam</div><div class="mod-sub">Deteksi pola upload berulang/spam</div></div>
+              <label class="switch"><input type="checkbox" checked><span class="switch-track"></span></label>
+            </div>
+            <div class="mod-toggle-card glass">
+              <div><div class="mod-label">Filter Malware / Link Phishing</div><div class="mod-sub">Pindai tautan berbahaya dalam prompt</div></div>
+              <label class="switch"><input type="checkbox" checked><span class="switch-track"></span></label>
+            </div>
+            <div class="mod-toggle-card glass">
+              <div><div class="mod-label">AI Content Checker</div><div class="mod-sub">Deteksi konten ilegal/berbahaya via AI</div></div>
+              <label class="switch"><input type="checkbox"><span class="switch-track"></span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PENGATURAN ============ -->
+      <section class="admin-section" id="settings">
+        <div class="admin-card glass">
+          <div class="admin-card-head"><h3>Pengaturan Website</h3></div>
+          <div class="form-group">
+            <label>Nama Website</label>
+            <input type="text" value="Ryedz.id">
+          </div>
+          <div class="form-group">
+            <label>Slogan</label>
+            <input type="text" value="Ryedz Pengen Famous">
+          </div>
+          <div class="form-group">
+            <label>Mode Maintenance</label>
+            <label class="switch"><input type="checkbox"><span class="switch-track"></span></label>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="adminToast('Pengaturan disimpan.', 'success')">Simpan Perubahan</button>
+        </div>
+
+        <div class="admin-card glass">
+          <div class="admin-card-head"><h3>Keamanan</h3></div>
+          <div class="mod-grid">
+            <div class="mod-toggle-card glass">
+              <div><div class="mod-label">Two Factor Authentication</div><div class="mod-sub">Wajibkan 2FA untuk akun admin</div></div>
+              <label class="switch"><input type="checkbox" checked><span class="switch-track"></span></label>
+            </div>
+            <div class="mod-toggle-card glass">
+              <div><div class="mod-label">CAPTCHA</div><div class="mod-sub">Aktifkan di form login & register</div></div>
+              <label class="switch"><input type="checkbox" checked><span class="switch-track"></span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast-wrap" id="adminToastWrap"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
